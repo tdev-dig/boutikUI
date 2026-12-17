@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Boutiquier · Reprendre mon cahier papier</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;overflow:hidden}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+input{font:inherit;color:inherit}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bk-scroll{scrollbar-width:none;-ms-overflow-style:none}.bk-scroll::-webkit-scrollbar{display:none;width:0;height:0}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:#FAFAF7;font-family:Inter,system-ui,sans-serif;color:#1A1A1A;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column">
+  <div style="background:#1B4332;border-radius:0 0 32px 32px;padding:40px 20px 22px;color:#fff;display:flex;flex-direction:column;gap:14px;flex:none">
+    <div style="display:flex;align-items:center;justify-content:space-between;height:44px">
+      <div style="padding:7px 14px;border-radius:100px;background:rgba(255,255,255,.12);font-size:13px;font-weight:600">Bienvenue · étape 2 sur 2</div>
+      <a href="Main.dc.html" style="height:44px;display:flex;align-items:center;font-size:14px;font-weight:600;color:rgba(255,255,255,.85)">Plus tard</a>
+    </div>
+    <div>
+      <h1 style="margin:0;font-size:25px;font-weight:700;letter-spacing:-.02em">Reprends ton cahier papier</h1>
+      <div style="margin-top:6px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.8)">Pour chaque client : son nom et ce qu'il te doit aujourd'hui. Le détail des anciens bons n'est pas nécessaire.</div>
+    </div>
+    <div style="display:flex;align-items:baseline;gap:8px">
+      <span style="font-size:32px;font-weight:800;letter-spacing:-.03em">{{ total }}</span>
+      <span style="font-size:11.5px;font-weight:700;letter-spacing:.1em;color:#F4A100">FCFA</span>
+      <span style="margin-left:auto;font-size:13.5px;color:rgba(255,255,255,.8)">{{ count }} clients repris</span>
+    </div>
+  </div>
+
+  <form onSubmit="{{ add }}" style="padding:16px 20px 0;display:flex;gap:8px;flex:none">
+    <label style="flex:1.5;min-width:0"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Nom du client</span><input type="text" value="{{ n }}" onInput="{{ onN }}" placeholder="Nom" style="width:100%;height:52px;border-radius:14px;border:1.5px solid rgba(27,67,50,.18);background:#fff;padding:0 12px;font-size:15.5px;outline:none;box-sizing:border-box"></label>
+    <label style="flex:1;min-width:0"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Montant dû</span><input type="text" inputmode="numeric" value="{{ a }}" onInput="{{ onA }}" placeholder="Doit" style="width:100%;height:52px;border-radius:14px;border:1.5px solid rgba(27,67,50,.18);background:#fff;padding:0 12px;font-size:15.5px;outline:none;box-sizing:border-box"></label>
+    <button type="submit" aria-label="Ajouter" style="width:52px;height:52px;border-radius:14px;background:#F4A100;color:#0F2A20;display:flex;align-items:center;justify-content:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:2.4"><path d="M12 5v14M5 12h14"></path></svg></button>
+  </form>
+  <div style="padding:6px 20px 0;font-size:12px;color:#5F5F5A;flex:none">Le numéro de téléphone peut être ajouté plus tard.</div>
+
+  <div class="bk-scroll" style="flex-grow:1;overflow-y:auto;overflow-x:hidden;padding:8px 20px 100px">
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+      <div style="display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid rgba(27,67,50,.09)">
+        <span style="width:40px;height:40px;border-radius:13px;background:#E3EFE8;color:#1B4332;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none">{{ r.ini }}</span>
+        <span style="flex-grow:1;font-size:15px;font-weight:600">{{ r.name }}</span>
+        <span style="font-size:15px;font-weight:700">{{ r.amt }}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="position:absolute;left:20px;right:20px;bottom:24px;display:flex;flex-direction:column;gap:8px">
+    <a href="Main.dc.html" style="height:58px;border-radius:18px;background:#1B4332;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800">J'ai tout repris</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { n: "", a: "", rows: [["Moussa Fall", 18000], ["Omar Seck", 15000], ["Aïssatou Diop", 6500], ["Ibou Diallo", 4200], ["Malick Kane", 1500], ["Fatou Sow", 3250]] };
+  }
+  renderVals() {
+    const s = this.state;
+    const fmt = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202F");
+    const ini = (name) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
+    const total = s.rows.reduce((t, r) => t + r[1], 0);
+    return {
+      n: s.n, a: s.a,
+      onN: (e) => this.setState({ n: e.target.value }),
+      onA: (e) => this.setState({ a: e.target.value.replace(/\D/g, "") }),
+      add: (e) => { e.preventDefault(); const v = parseInt(s.a || "0", 10); if (!s.n.trim() || !v) return; this.setState({ rows: [[s.n.trim(), v]].concat(s.rows), n: "", a: "" }); },
+      rows: s.rows.map((r) => ({ name: r[0], ini: ini(r[0]), amt: fmt(r[1]) })),
+      total: fmt(total), count: s.rows.length
+    };
+  }
+}
+</script>
+</body>
+</html>

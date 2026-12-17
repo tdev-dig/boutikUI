@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Boutiquier · Accueil</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;overflow:hidden}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bk-scroll{scrollbar-width:none;-ms-overflow-style:none}.bk-scroll::-webkit-scrollbar{display:none;width:0;height:0}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:#FAFAF7;font-family:Inter,system-ui,sans-serif;color:#1A1A1A;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased">
+  <div class="bk-scroll" style="position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding-bottom:110px;box-sizing:border-box">
+    <div style="background:#1B4332;border-radius:0 0 32px 32px;padding:40px 20px 22px;color:#fff;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex:none">BN</div>
+        <div style="flex-grow:1;min-width:0">
+          <div style="font-size:17px;font-weight:700;letter-spacing:-.01em">Boutique Ndiaye</div>
+          <div style="font-size:12.5px;color:rgba(255,255,255,.78);margin-top:2px;display:flex;align-items:center;gap:6px"><span aria-hidden="true" style="width:7px;height:7px;border-radius:100px;background:#52B788"></span>Synchronisé · il y a 2 min</div>
+        </div>
+        <a href="B-Alerte.dc.html" aria-label="Alertes, 2 cahiers à regarder" style="position:relative;width:44px;height:44px;border-radius:100px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;flex:none">
+          <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 2h-15l1.5-2ZM10 21h4"></path></svg>
+          <span aria-hidden="true" style="position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:100px;background:#F4A100;border:2px solid #1B4332"></span>
+        </a>
+      </div>
+      <a href="B-Clients.dc.html" aria-label="Total dû 128 500 FCFA, voir les clients" style="box-sizing:border-box;border-radius:22px;background:#0F2A20;border:1px solid rgba(255,255,255,.12);padding:16px 20px 15px;display:flex;flex-direction:column;box-shadow:0 14px 28px rgba(6,22,16,.34)">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.72)">Total dû</div>
+        <div style="margin-top:4px;font-size:12.5px;color:rgba(255,255,255,.72)">Ce que tes clients te doivent</div>
+        <div style="margin-top:12px;display:flex;align-items:flex-start;gap:7px"><span style="font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1">128&#8239;500</span><span style="font-size:12px;font-weight:700;letter-spacing:.1em;color:#F4A100;padding-top:5px">FCFA</span></div>
+        <div style="margin-top:16px;padding-top:11px;border-top:1px solid rgba(255,255,255,.14);display:flex;align-items:center;gap:14px;font-size:12.5px;color:rgba(255,255,255,.82)">
+          <span style="display:flex;align-items:center;gap:6px"><span aria-hidden="true" style="width:8px;height:8px;border-radius:100px;background:#52B788"></span>23 clients</span>
+          <span style="display:flex;align-items:center;gap:6px"><span aria-hidden="true" style="width:8px;height:8px;border-radius:100px;background:#F4A100"></span>2 alertes</span>
+          <span style="display:flex;align-items:center;gap:6px"><span aria-hidden="true" style="width:8px;height:8px;border-radius:100px;background:#E5484D"></span>1 contesté</span>
+        </div>
+      </a>
+    </div>
+
+    <div style="padding:20px 20px 0">
+      <div style="display:flex;justify-content:space-between;align-items:center;height:30px">
+        <div style="font-size:16px;font-weight:700;letter-spacing:-.01em">Noter un bon</div>
+        <a href="B-Noter-Client.dc.html" style="font-size:13px;font-weight:600;color:#1B4332;height:44px;display:flex;align-items:center;padding-left:12px">Tous les clients</a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:10px;margin-top:6px">
+        <sc-for list="{{ recents }}" as="c" hint-placeholder-count="8">
+          <a href="B-Noter-Montant.dc.html" aria-label="Noter un bon pour {{ c.name }}" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0">
+            <span style="width:56px;height:56px;border-radius:18px;background:{{ c.bg }};color:#1B4332;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700">{{ c.ini }}</span>
+            <span style="font-size:12px;font-weight:600;max-width:76px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.first }}</span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="padding:22px 20px 0">
+      <div style="display:flex;justify-content:space-between;align-items:center;height:30px">
+        <div style="font-size:16px;font-weight:700;letter-spacing:-.01em">Derniers mouvements</div>
+      </div>
+      <sc-for list="{{ bons }}" as="b" hint-placeholder-count="4">
+        <a href="{{ b.href }}" style="display:flex;align-items:center;gap:12px;min-height:64px;border-top:1px solid rgba(27,67,50,.09)">
+          <span style="width:44px;height:44px;border-radius:14px;background:#F2F2EF;color:#1B4332;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:700;flex:none">{{ b.ini }}</span>
+          <span style="flex-grow:1;min-width:0">
+            <span style="display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600">{{ b.name }}<sc-if value="{{ b.tag }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:700;padding:2px 7px;border-radius:100px;background:{{ b.tagBg }};color:{{ b.tagFg }}">{{ b.tag }}</span></sc-if></span>
+            <span style="display:block;font-size:12.5px;color:#5F5F5A;margin-top:2px">{{ b.meta }}</span>
+          </span>
+          <span style="font-size:15px;font-weight:700;color:{{ b.color }};white-space:nowrap;flex:none">{{ b.amount }}</span>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:20px;right:20px;bottom:22px;display:flex;align-items:center;gap:10px">
+    <nav aria-label="Menu principal" style="flex-grow:1;height:62px;box-sizing:border-box;padding:6px;border-radius:100px;background:#0F2A20;display:flex;align-items:center;justify-content:space-between;box-shadow:0 12px 26px rgba(15,42,32,.28)">
+      <a href="Main.dc.html" aria-current="page" style="height:50px;padding:0 14px 0 12px;border-radius:100px;background:#FAFAF7;color:#0F2A20;display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"></path></svg>Accueil
+      </a>
+      <a href="B-Clients.dc.html" aria-label="Clients" style="width:56px;height:50px;border-radius:100px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.82)">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.5 20c.5-3.4 3-5.5 6.5-5.5s6 2.1 6.5 5.5M16.5 4.4a3.5 3.5 0 0 1 0 6.2M18 14.9c2 .7 3.2 2.4 3.5 5.1"></path></svg>
+      </a>
+      <a href="B-Profil.dc.html" aria-label="Profil" style="width:56px;height:50px;border-radius:100px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.82)">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 20.5c.8-3.9 3.6-6 7.5-6s6.7 2.1 7.5 6"></path></svg>
+      </a>
+    </nav>
+    <a href="B-Noter-Client.dc.html" aria-label="Noter un bon" style="width:62px;height:62px;border-radius:100px;background:#F4A100;color:#0F2A20;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 12px 24px rgba(244,161,0,.34)">
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12V21l-3-1.8-3 1.8-3-1.8L6 21V3.5ZM12 8v6M9 11h6"></path></svg>
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const g = "#E3EFE8", o = "#FCEFD3", n = "#ECECE6";
+    return {
+      recents: [
+        { ini: "AD", first: "Aïssatou", name: "Aïssatou Diop", bg: g },
+        { ini: "MK", first: "Malick", name: "Malick Kane", bg: o },
+        { ini: "NB", first: "Ndèye", name: "Ndèye Bâ", bg: n },
+        { ini: "FS", first: "Fatou", name: "Fatou Sow", bg: g },
+        { ini: "MF", first: "Moussa", name: "Moussa Fall", bg: o },
+        { ini: "AN", first: "Awa", name: "Awa Ndiaye", bg: n },
+        { ini: "ID", first: "Ibou", name: "Ibou Diallo", bg: g },
+        { ini: "KS", first: "Khady", name: "Khady Sarr", bg: o }
+      ],
+      bons: [
+        { ini: "AD", name: "Aïssatou Diop", meta: "09:38 · bon noté", amount: "+2 500", color: "#1A1A1A", href: "B-Detail-bon.dc.html", tag: "", tagBg: "", tagFg: "" },
+        { ini: "MK", name: "Malick Kane", meta: "08:47 · bon contesté par le client", amount: "+5 000", color: "#1A1A1A", href: "B-Detail-bon.dc.html", tag: "Contesté", tagBg: "#FDE3E4", tagFg: "#A50F1A" },
+        { ini: "NB", name: "Ndèye Bâ", meta: "Hier 19:04 · remboursement Wave", amount: "−4 200", color: "#1F5A40", href: "B-Cahier.dc.html", tag: "", tagBg: "", tagFg: "" },
+        { ini: "FS", name: "Fatou Sow", meta: "Hier 16:22 · montant corrigé", amount: "+1 000", color: "#1A1A1A", href: "B-Detail-bon.dc.html", tag: "Modifié", tagBg: "#FCEFD3", tagFg: "#7A4F00" }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

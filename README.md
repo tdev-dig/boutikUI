@@ -4,7 +4,20 @@ Maquettes cliquables de Boutik, le cahier de bons des boutiques en version numé
 
 En ligne : https://boutikui.vercel.app
 
-## Version actuelle : refonte de novembre 2026
+## MVP (V1), décembre 2026
+
+`mvp/` : 17 écrans de la première version, en ligne sur https://boutikui.vercel.app/mvp/. Le boutiquier peut tout faire seul (noter un bon en choisissant le client puis le montant, sans scan), l'app client est gratuite et facultative (contester un bon en le glissant vers la gauche).
+
+| Fichier | Contenu |
+| --- | --- |
+| `mvp/index.html` | Sommaire des écrans du MVP |
+| `mvp/<Écran>.html` | Cadre de présentation d'un écran |
+| `mvp/<Écran>.dc.html` | L'écran, identique au canvas Claude Design « BoutikMVP » |
+| `mvp/screens.js`, `mvp/thumbs/` | Liste des écrans et vignettes |
+
+Les écrans se modifient dans le canvas BoutikMVP, puis sont recopiés ici.
+
+## Refonte de novembre 2026
 
 45 écrans, côté boutiquier et côté client, reliés entre eux et interactifs : claviers et montants, codes, piles de cahiers, réglages, filtres, recherche, confirmations, « glisser pour confirmer ».
 

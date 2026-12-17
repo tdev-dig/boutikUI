@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Client · Accueil</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;overflow:hidden}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bk-scroll{scrollbar-width:none;-ms-overflow-style:none}.bk-scroll::-webkit-scrollbar{display:none;width:0;height:0}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:#FAFAF7;font-family:Inter,system-ui,sans-serif;color:#1A1A1A;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased">
+  <div class="bk-scroll" style="position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding-bottom:110px;box-sizing:border-box">
+    <div style="background:#1B4332;border-radius:0 0 32px 32px;padding:40px 20px 22px;color:#fff;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;align-items:center;gap:12px;height:44px">
+        <div style="flex-grow:1"><div style="font-size:13px;color:rgba(255,255,255,.75)">Bonjour</div><div style="font-size:19px;font-weight:700">Malick Kane</div></div>
+        <button type="button" onClick="{{ lang }}" aria-label="Changer la langue" style="height:40px;padding:0 12px;border-radius:100px;background:rgba(255,255,255,.12);font-size:13px;font-weight:700">FR · WO</button>
+      </div>
+      <div style="box-sizing:border-box;border-radius:22px;background:#0F2A20;border:1px solid rgba(255,255,255,.12);padding:16px 20px 15px;display:flex;flex-direction:column;box-shadow:0 14px 28px rgba(6,22,16,.34)">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.72)">Tu dois au total</div>
+        <div style="margin-top:10px;display:flex;align-items:flex-start;gap:7px"><span style="font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1">14&#8239;500</span><span style="font-size:12px;font-weight:700;letter-spacing:.1em;color:#F4A100;padding-top:5px">FCFA</span></div>
+        <div style="margin-top:14px;padding-top:11px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;color:rgba(255,255,255,.82)">2 boutiques · prochaine échéance le 31 déc.</div>
+      </div>
+    </div>
+
+    <div style="padding:16px 20px 0">
+      <a href="C-Detail-bon.dc.html" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:#FCEFD3">
+        <span style="width:40px;height:40px;border-radius:13px;background:#FAFAF7;color:#7A4F00;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 2h-15l1.5-2ZM10 21h4"></path></svg></span>
+        <span style="flex-grow:1"><span style="display:block;font-size:14px;font-weight:700">Ton bon a été corrigé</span><span style="display:block;font-size:12.5px;color:#5E4300;margin-top:1px">Boutique Ndiaye · 5&#8239;000 → 3&#8239;000 FCFA</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color:#7A4F00"><path d="m9 6 6 6-6 6"></path></svg>
+      </a>
+    </div>
+
+    <div style="padding:18px 20px 0">
+      <div style="font-size:16px;font-weight:700;letter-spacing:-.01em;height:30px;display:flex;align-items:center">Mes cahiers</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
+        <sc-for list="{{ cahiers }}" as="c" hint-placeholder-count="2">
+          <a href="C-Cahier.dc.html" style="display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:20px;background:#fff;border:1px solid rgba(27,67,50,.1)">
+            <span style="display:flex;align-items:center;gap:12px">
+              <span style="width:44px;height:44px;border-radius:14px;background:#1B4332;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex:none">{{ c.ini }}</span>
+              <span style="flex-grow:1"><span style="display:block;font-size:15.5px;font-weight:700">{{ c.name }}</span><span style="display:block;font-size:12.5px;color:#5F5F5A;margin-top:2px">{{ c.meta }}</span></span>
+              <span style="text-align:right;flex:none;white-space:nowrap"><span style="display:block;font-size:17px;font-weight:800">{{ c.due }}</span><span style="display:block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#8A5A00">FCFA</span></span>
+            </span>
+            <sc-if value="{{ c.tag }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;font-size:12px;font-weight:700;padding:4px 10px;border-radius:100px;background:{{ c.tagBg }};color:{{ c.tagFg }}">{{ c.tag }}</span></sc-if>
+          </a>
+        </sc-for>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:14px;padding:12px 14px;border-radius:14px;background:#F2F2EF;font-size:12.5px;line-height:1.4;color:#5F5F5A">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color:#1B4332"><path d="M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13z"></path></svg>
+        Toi seul vois tous tes cahiers. Chaque boutique ne voit que le sien.
+      </div>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:20px;right:20px;bottom:24px">
+    <a href="C-Rembourser.dc.html" style="height:60px;border-radius:20px;background:#F4A100;color:#0F2A20;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:800;box-shadow:0 12px 24px rgba(244,161,0,.3)">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h17v10h-17zM3.5 10.5h17M7 14.5h3"></path></svg>Rembourser
+    </a>
+  </div>
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position:absolute;left:20px;right:20px;top:96px;padding:13px 16px;border-radius:16px;background:#0F2A20;color:#fff;font-size:14px;font-weight:600;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.25)">{{ toast }}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { toast: "" }; }
+  say(m) { clearTimeout(this.t); this.setState({ toast: m }); this.t = setTimeout(() => this.setState({ toast: "" }), 2400); }
+  componentWillUnmount() { clearTimeout(this.t); }
+  renderVals() {
+    return {
+      toast: this.state.toast, lang: () => this.say("Langue : français ou wolof"),
+      cahiers: [
+        { ini: "BN", name: "Boutique Ndiaye", meta: "Dernier bon aujourd'hui · échéance 31 déc.", due: "6 000", tag: "1 bon corrigé", tagBg: "#FCEFD3", tagFg: "#7A4F00" },
+        { ini: "BD", name: "Boutique Diallo", meta: "Dernier bon lundi · sans échéance", due: "8 500", tag: "", tagBg: "", tagFg: "" }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
