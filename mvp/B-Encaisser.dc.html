@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Boutiquier · Encaisser</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;overflow:hidden}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:#0F2A20;font-family:Inter,system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;padding:40px 20px 24px;display:flex;flex-direction:column;justify-content:space-between">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
+    <div style="display:flex;align-items:center;justify-content:space-between;width:100%;height:44px">
+      <a href="B-Cahier.dc.html" aria-label="Retour au cahier" style="width:44px;height:44px;border-radius:100px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+      </a>
+      <div style="font-size:16px;font-weight:700">Encaisser</div>
+      <div aria-hidden="true" style="width:44px"></div>
+    </div>
+    <div style="font-size:14px;color:rgba(255,255,255,.78)">Malick Kane doit <b style="color:#fff">8&#8239;000 FCFA</b></div>
+    <div style="display:flex;align-items:flex-start;gap:8px">
+      <div style="font-size:64px;font-weight:700;letter-spacing:-.045em;line-height:1;color:{{ amtColor }}">{{ amtTxt }}</div>
+      <div style="font-size:13px;font-weight:700;letter-spacing:.08em;color:#F4A100;padding-top:8px">FCFA</div>
+    </div>
+    <button type="button" onClick="{{ all }}" style="height:40px;padding:0 16px;border-radius:100px;background:rgba(255,255,255,.08);font-size:13.5px;font-weight:600">Tout rembourser · 8&#8239;000</button>
+    <div role="radiogroup" aria-label="Moyen de paiement" style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px;width:100%">
+      <sc-for list="{{ modes }}" as="m" hint-placeholder-count="3">
+        <button type="button" role="radio" aria-checked="{{ m.on }}" onClick="{{ m.pick }}" style="height:54px;border-radius:16px;background:{{ m.bg }};color:{{ m.fg }};font-size:14px;font-weight:700;border:1.5px solid {{ m.bd }};box-sizing:border-box">{{ m.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px">
+      <sc-for list="{{ keys }}" as="k" hint-placeholder-count="12">
+        <button type="button" aria-label="{{ k.aria }}" onClick="{{ k.tap }}" style="height:56px;border-radius:18px;background:rgba(255,255,255,.07);font-size:24px;font-weight:600;display:flex;align-items:center;justify-content:center">
+          <sc-if value="{{ k.txt }}" hint-placeholder-val="{{ true }}">{{ k.label }}</sc-if>
+          <sc-if value="{{ k.del }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9L3 12l6-6.5ZM12 9.5l5 5M17 9.5l-5 5"></path></svg></sc-if>
+        </button>
+      </sc-for>
+    </div>
+    <button type="button" onClick="{{ save }}" aria-disabled="{{ ko }}" style="height:62px;border-radius:20px;background:{{ btnBg }};color:{{ btnFg }};font-size:16.5px;font-weight:800">{{ btnTxt }}</button>
+  </div>
+
+  <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;background:#0F2A20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 28px;text-align:center">
+      <span style="width:84px;height:84px;border-radius:100px;background:#52B788;color:#0F2A20;display:flex;align-items:center;justify-content:center"><svg width="42" height="42" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:2.6"><path d="M5 12.5 9.5 17 19 7.5"></path></svg></span>
+      <div style="font-size:26px;font-weight:800;letter-spacing:-.02em">Remboursement noté</div>
+      <div style="font-size:15px;line-height:1.45;color:rgba(255,255,255,.82)">{{ doneTxt }}</div>
+      <a href="B-Cahier.dc.html" style="margin-top:18px;width:100%;height:58px;border-radius:18px;background:#F4A100;color:#0F2A20;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800">Retour au cahier</a>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { amt: "", mode: "wave", done: false }; }
+  renderVals() {
+    const s = this.state, DUE = 8000;
+    const fmt = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202F");
+    const n = parseInt(s.amt || "0", 10);
+    const set = (raw) => { const v = parseInt(raw || "0", 10); if (v > DUE) return; this.setState({ amt: v ? String(v) : "" }); };
+    const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "00", "0"].map((d) => ({ label: d, aria: d, txt: true, del: false, tap: () => set(s.amt + d) }));
+    keys.push({ label: "", aria: "Effacer", txt: false, del: true, tap: () => set(s.amt.slice(0, -1)) });
+    const names = { cash: "Espèces", wave: "Wave", om: "Orange Money" };
+    const modes = ["cash", "wave", "om"].map((id) => { const on = s.mode === id; return { label: names[id], on: on, pick: () => this.setState({ mode: id }), bg: on ? "#FAFAF7" : "rgba(255,255,255,.06)", fg: on ? "#0F2A20" : "#fff", bd: on ? "#FAFAF7" : "rgba(255,255,255,.18)" }; });
+    const ok = n > 0;
+    return {
+      amtTxt: n ? fmt(n) : "0", amtColor: n ? "#fff" : "rgba(255,255,255,.4)",
+      all: () => this.setState({ amt: String(DUE) }), modes: modes, keys: keys, ko: !ok,
+      btnBg: ok ? "#F4A100" : "rgba(255,255,255,.08)", btnFg: ok ? "#0F2A20" : "rgba(255,255,255,.55)",
+      btnTxt: ok ? "Noter " + fmt(n) + " FCFA reçus · " + names[s.mode] : "Tape le montant reçu",
+      save: () => { if (ok) this.setState({ done: true }); },
+      done: s.done, doneTxt: fmt(n) + " FCFA reçus par " + names[s.mode] + ". Malick doit maintenant " + fmt(DUE - n) + " FCFA."
+    };
+  }
+}
+</script>
+</body>
+</html>

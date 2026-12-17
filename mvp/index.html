@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boutik MVP — les écrans de la V1</title>
+<meta name="description" content="Boutik V1 (MVP) : 17 écrans interactifs, centrés sur le boutiquier, avec l'app client facultative.">
+<meta name="theme-color" content="#1B4332">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--green:#1B4332;--deep:#0F2A20;--gold:#F4A100;--cream:#FAFAF7;--surface:#F2F2EF;--ink:#1A1A1A;--muted:#5F5F5A;--line:rgba(27,67,50,.12)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero{background:var(--green);color:#fff;border-radius:0 0 32px 32px;padding:28px 0 36px}
+.brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;letter-spacing:-.02em}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--gold);color:var(--deep);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800}
+h1{margin:28px 0 0;font-size:clamp(30px,5vw,44px);line-height:1.08;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+.lead{margin:12px 0 0;max-width:62ch;color:rgba(255,255,255,.84)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:16px;border:1.5px solid rgba(255,255,255,.36);color:#fff;font-size:15px;font-weight:700;text-decoration:none;transition:background .15s}
+.btn:hover{background:rgba(255,255,255,.12)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+.btn.gold:hover{background:#FFB21F}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:20px 0 6px;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc a{flex:none;display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:100px;background:var(--surface);color:var(--green);font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap}
+.toc a:hover{background:#E6E6E0}
+section{padding-top:32px;scroll-margin-top:8px}
+h2{margin:0;font-size:20px;line-height:1.25;letter-spacing:-.02em;font-weight:700}
+.count{margin-left:6px;font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted);white-space:nowrap}
+.note{margin:8px 0 0;max-width:70ch;font-size:14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:22px 16px;margin-top:16px}
+.card{display:block;color:inherit;text-decoration:none;border-radius:18px}
+.card img{display:block;width:100%;height:auto;aspect-ratio:390/844;border-radius:18px;background:var(--surface);box-shadow:0 10px 24px rgba(15,42,32,.14),0 0 0 1px var(--line);transition:transform .18s,box-shadow .18s}
+.card:hover img{transform:translateY(-4px);box-shadow:0 18px 34px rgba(15,42,32,.22),0 0 0 1px var(--line)}
+.card span{display:block;margin-top:10px;font-size:13.5px;font-weight:600;line-height:1.3}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+footer{padding:44px 0 56px;font-size:13.5px;color:var(--muted)}
+footer a{color:var(--green);font-weight:600}
+@media (max-width:520px){
+  .grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:20px;margin:2px -20px 0;padding:14px 20px 18px;scrollbar-width:none}
+  .grid::-webkit-scrollbar{display:none}
+  .card{flex:none;width:150px;scroll-snap-align:start}
+  .btn{flex:1 1 100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card img,.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="logo" aria-hidden="true">B</span>Boutik</div>
+    <h1>MVP — la V1 de l'application</h1>
+    <p class="lead">17 écrans interactifs. Le boutiquier peut tout faire seul, même hors connexion ; l'app client est gratuite et facultative. Ouvre un écran et utilise-le comme l'app : pavés, recherche, filtres, glisser pour contester et confirmations fonctionnent.</p>
+    <div class="cta">
+      <a class="btn gold" href="Main.html">Parcours boutiquier</a>
+      <a class="btn" href="C-Accueil.html">Parcours client</a>
+      <a class="btn" href="../index.html">Écrans de la refonte (nov. 2026)</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="toc" aria-label="Groupes d'écrans">
+    <a href="#m1">Boutiquier — accueil et noter un bon</a>
+    <a href="#m2">Boutiquier — clients et cahiers</a>
+    <a href="#m3">Boutiquier — démarrer et compte</a>
+    <a href="#m4">Client — app facultative</a>
+  </nav>
+  <section id="m1" aria-labelledby="mh1">
+    <h2 id="mh1">Boutiquier — accueil et noter un bon <span class="count">3 écrans</span></h2>
+    <p class="note">Un bon se note en deux gestes : choisir le client, taper le montant (150 FCFA minimum), valider. Pas de scan, pas de photo par défaut.</p>
+    <div class="grid">
+      <a class="card" href="Main.html"><img src="thumbs/Main.webp" width="390" height="844" loading="lazy" decoding="async" alt=""><span>Boutiquier · Accueil</span></a>
+      <a class="card" href="B-Noter-Client.html"><img src="thumbs/B-Noter-Client.webp" width="390" height="844" loading="lazy" decoding="async" alt=""><span>Noter un bon · 1 choisir le client</span></a>
+      <a class="card" href="B-Noter-Montant.html"><img src="thumbs/B-Noter-Montant.webp" width="390" height="844" loading="lazy" decoding="async" alt=""><span>Noter un bon · 2 montant</span></a>
+    </div>
+  </section>
+  <section id="m2" aria-labelledby="mh2">
+    <h2 id="mh2">Boutiquier — clients et cahiers <span class="count">7 écrans</span></h2>
+    <p class="note">Un bon ne se supprime jamais. Une correction garde l'ancien montant et la date visibles. À l'échéance ou au plafond, le boutiquier reçoit une alerte et décide.</p>
+    <div class="grid">
+      <a class="card" href="B-Clients.html"><img src="thumbs/B-Clients.webp" width="390" height="844" loading="lazy" decoding="async" alt=""><span>Boutiquier · Clients</span></a>
+      <a class="card" href="B-Cahier.html"><img src="thumbs/B-Cahier.webp" width="390" height="844" loading="lazy" decoding="async" alt=""><span>Cahier d&#x27;un client</span></a>
+      <a class="card" href="B-Detail-bon.html"><img src="thumbs/B-Detail-bon.webp" width="390" height="844" loading="lazy" decoding="async" alt=""><span>Détail d&#x27;un bon (contesté puis corrigé)</span></a>
+      <a class="card" href="B-Corriger.html"><img src="thumbs/B-Corriger.webp" width="390" height="844" loading="lazy" decoding="async" alt=""><span>Corriger un bon</span></a>
+      <a class="card" href="B-Encaisser.html"><img src="thumbs/B-Encaisser.webp" width="390" height="844" loading="lazy" decoding="async" alt=""><span>Encaisser un remboursement</span></a>
+      <a class="card" href="B-Relancer.html"><img src="thumbs/B-Relancer.webp" width="390" height="844" loading="lazy" decoding="async" alt=""><span>Relancer par WhatsApp ou SMS</span></a>
+      <a class="card" href="B-Alerte.html"><img src="thumbs/B-Alerte.webp" width="390" height="844" loading="lazy" decoding="async" alt=""><span>Alerte échéance ou plafond</span></a>
+    </div>
+  </section>
+  <section id="m3" aria-labelledby="mh3">
+    <h2 id="mh3">Boutiquier — démarrer et compte <span class="count">3 écrans</span></h2>
+    <p class="note">Le boutiquier reprend son cahier papier dès l'inscription. Deux mois gratuits, payant à partir du troisième. Export PDF de ses clients et bons à tout moment.</p>
+    <div class="grid">
+      <a class="card" href="B-Nouveau-client.html"><img src="thumbs/B-Nouveau-client.webp" width="390" height="844" loading="lazy" decoding="async" alt=""><span>Nouveau client</span></a>
+      <a class="card" href="B-Reprise.html"><img src="thumbs/B-Reprise.webp" width="390" height="844" loading="lazy" decoding="async" alt=""><span>Reprendre mon cahier papier</span></a>
+      <a class="card" href="B-Profil.html"><img src="thumbs/B-Profil.webp" width="390" height="844" loading="lazy" decoding="async" alt=""><span>Profil, abonnement et parrainage</span></a>
+    </div>
+  </section>
+  <section id="m4" aria-labelledby="mh4">
+    <h2 id="mh4">Client — app facultative <span class="count">4 écrans</span></h2>
+    <p class="note">Gratuite et facultative. Le client voit ses cahiers et ses bons, conteste un bon en le glissant vers la gauche, et rembourse par Wave ou Orange Money. Sans app, il reçoit des SMS.</p>
+    <div class="grid">
+      <a class="card" href="C-Accueil.html"><img src="thumbs/C-Accueil.webp" width="390" height="844" loading="lazy" decoding="async" alt=""><span>Client · Accueil</span></a>
+      <a class="card" href="C-Cahier.html"><img src="thumbs/C-Cahier.webp" width="390" height="844" loading="lazy" decoding="async" alt=""><span>Client · historique et contestation</span></a>
+      <a class="card" href="C-Detail-bon.html"><img src="thumbs/C-Detail-bon.webp" width="390" height="844" loading="lazy" decoding="async" alt=""><span>Client · détail d&#x27;un bon corrigé</span></a>
+      <a class="card" href="C-Rembourser.html"><img src="thumbs/C-Rembourser.webp" width="390" height="844" loading="lazy" decoding="async" alt=""><span>Client · rembourser</span></a>
+    </div>
+  </section>
+</main>
+<footer class="wrap">Maquettes du MVP de Boutik, décembre 2026. <a href="../index.html">Voir les écrans de la refonte de novembre</a>.</footer>
+</body>
+</html>

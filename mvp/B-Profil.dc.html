@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Boutiquier · Profil et abonnement</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;overflow:hidden}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bk-scroll{scrollbar-width:none;-ms-overflow-style:none}.bk-scroll::-webkit-scrollbar{display:none;width:0;height:0}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:#FAFAF7;font-family:Inter,system-ui,sans-serif;color:#1A1A1A;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased">
+  <div class="bk-scroll" style="position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:40px 20px 110px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="width:52px;height:52px;border-radius:16px;background:#1B4332;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;flex:none">BN</div>
+      <div><h1 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em">Boutique Ndiaye</h1><div style="font-size:13px;color:#5F5F5A;margin-top:2px">Sacré-Cœur 3 · 77 000 00 00</div></div>
+    </div>
+
+    <div style="border-radius:22px;background:#0F2A20;color:#fff;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <span style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.72)">Abonnement</span>
+        <span style="font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:100px;background:rgba(244,161,0,.2);color:#F4C766">Essai gratuit</span>
+      </div>
+      <div style="font-size:19px;font-weight:700">Mois 1 sur 2 offert</div>
+      <div aria-hidden="true" style="height:6px;border-radius:100px;background:rgba(255,255,255,.14);overflow:hidden"><div style="width:30%;height:100%;background:#F4A100;border-radius:100px"></div></div>
+      <div style="font-size:13px;line-height:1.45;color:rgba(255,255,255,.8)">Gratuit jusqu'au 16 févr. 2027. Ensuite [PRIX] FCFA par mois, payable par Wave ou Orange Money.</div>
+      <div style="padding-top:10px;border-top:1px solid rgba(255,255,255,.14);display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+        <span style="font-size:13px;color:rgba(255,255,255,.8)">Récupéré avec Boutik ce mois-ci</span>
+        <span style="font-size:18px;font-weight:800">42&#8239;300 <span style="font-size:11px;letter-spacing:.08em;color:#F4A100">FCFA</span></span>
+      </div>
+    </div>
+
+    <div style="border-radius:20px;background:#FCEFD3;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <span style="font-size:16px;font-weight:700">Parrainage</span>
+        <span style="font-size:13px;font-weight:700;color:#7A4F00">1 filleul sur 5</span>
+      </div>
+      <div style="font-size:13.5px;line-height:1.45;color:#5E4300">Chaque boutique que tu fais venir et qui paie une fois te fait gagner une réduction : −20&#8239;%, −40&#8239;%, −60&#8239;%, −80&#8239;%, puis un mois offert au 5e.</div>
+      <div aria-hidden="true" style="display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:6px">
+        <span style="height:8px;border-radius:100px;background:#F4A100"></span><span style="height:8px;border-radius:100px;background:rgba(122,79,0,.18)"></span><span style="height:8px;border-radius:100px;background:rgba(122,79,0,.18)"></span><span style="height:8px;border-radius:100px;background:rgba(122,79,0,.18)"></span><span style="height:8px;border-radius:100px;background:rgba(122,79,0,.18)"></span>
+      </div>
+      <button type="button" onClick="{{ share }}" style="height:50px;border-radius:16px;background:#1B4332;color:#fff;font-size:15px;font-weight:700">Partager mon code · NDIAYE24</button>
+    </div>
+
+    <div style="border-radius:20px;background:#F2F2EF;padding:4px 16px">
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
+        <button type="button" onClick="{{ r.tap }}" style="width:100%;min-height:58px;display:flex;align-items:center;gap:12px;text-align:left;border-top:{{ r.bd }}">
+          <span style="width:36px;height:36px;border-radius:12px;background:#FAFAF7;color:#1B4332;display:flex;align-items:center;justify-content:center;flex:none"><sc-if value="{{ r.dl }}" hint-placeholder-val="{{ true }}"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M5 19h14"></path></svg></sc-if><sc-if value="{{ r.lang }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M8.5 4v2M6 6c.5 3 2.5 5.5 5 6.5M11 6c-.5 3-3 6-6 7.5M13 20l4-9 4 9M14.5 17h5"></path></svg></sc-if><sc-if value="{{ r.call }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"></path></svg></sc-if><sc-if value="{{ r.lock }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13z"></path></svg></sc-if></span>
+          <span style="flex-grow:1"><span style="display:block;font-size:14.5px;font-weight:600">{{ r.label }}</span><span style="display:block;font-size:12.5px;color:#5F5F5A;margin-top:1px">{{ r.hint }}</span></span>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color:#5F5F5A"><path d="m9 6 6 6-6 6"></path></svg>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:20px;right:20px;bottom:22px;display:flex;align-items:center;gap:10px">
+    <nav aria-label="Menu principal" style="flex-grow:1;height:62px;box-sizing:border-box;padding:6px;border-radius:100px;background:#0F2A20;display:flex;align-items:center;justify-content:space-between;box-shadow:0 12px 26px rgba(15,42,32,.28)">
+      <a href="Main.dc.html" aria-label="Accueil" style="width:56px;height:50px;border-radius:100px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.82)">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"></path></svg>
+      </a>
+      <a href="B-Clients.dc.html" aria-label="Clients" style="width:56px;height:50px;border-radius:100px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.82)">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.5 20c.5-3.4 3-5.5 6.5-5.5s6 2.1 6.5 5.5M16.5 4.4a3.5 3.5 0 0 1 0 6.2M18 14.9c2 .7 3.2 2.4 3.5 5.1"></path></svg>
+      </a>
+      <a href="B-Profil.dc.html" aria-current="page" style="height:50px;padding:0 14px 0 12px;border-radius:100px;background:#FAFAF7;color:#0F2A20;display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 20.5c.8-3.9 3.6-6 7.5-6s6.7 2.1 7.5 6"></path></svg>Profil
+      </a>
+    </nav>
+    <a href="B-Noter-Client.dc.html" aria-label="Noter un bon" style="width:62px;height:62px;border-radius:100px;background:#F4A100;color:#0F2A20;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 12px 24px rgba(244,161,0,.34)">
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12V21l-3-1.8-3 1.8-3-1.8L6 21V3.5ZM12 8v6M9 11h6"></path></svg>
+    </a>
+  </div>
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position:absolute;left:20px;right:20px;top:40px;padding:13px 16px;border-radius:16px;background:#0F2A20;color:#fff;font-size:14px;font-weight:600;line-height:1.35;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.25)">{{ toast }}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { toast: "" }; }
+  say(m) { clearTimeout(this.t); this.setState({ toast: m }); this.t = setTimeout(() => this.setState({ toast: "" }), 2600); }
+  componentWillUnmount() { clearTimeout(this.t); }
+  renderVals() {
+    const row = (label, hint, icon, msg, first) => ({ label: label, hint: hint, dl: icon === "dl", lang: icon === "lang", call: icon === "call", lock: icon === "lock", tap: () => this.say(msg), bd: first ? "0" : "1px solid rgba(27,67,50,.09)" });
+    return {
+      toast: this.state.toast,
+      share: () => this.say("Ton code est prêt à envoyer sur WhatsApp"),
+      rows: [
+        row("Exporter mes clients et bons", "PDF de tout ton cahier, à garder", "dl", "PDF en préparation : il arrive sur ton WhatsApp", true),
+        row("Langue", "Français · Wolof", "lang", "Choix de la langue : français ou wolof", false),
+        row("Service client", "Appel au prix d'un appel local", "call", "Appel du service client Boutik", false),
+        row("Code secret", "Changer ton code à 4 chiffres", "lock", "Changement du code secret", false)
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Boutiquier · Nouveau client</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;overflow:hidden}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+input{font:inherit;color:inherit}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bk-scroll{scrollbar-width:none;-ms-overflow-style:none}.bk-scroll::-webkit-scrollbar{display:none;width:0;height:0}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:#FAFAF7;font-family:Inter,system-ui,sans-serif;color:#1A1A1A;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased">
+  <div class="bk-scroll" style="position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:40px 20px 110px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:center;gap:12px;height:44px">
+      <a href="B-Noter-Client.dc.html" aria-label="Annuler" style="width:44px;height:44px;border-radius:100px;background:#F2F2EF;display:flex;align-items:center;justify-content:center;flex:none">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+      </a>
+      <h1 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em">Nouveau client</h1>
+    </div>
+
+    <label style="display:flex;flex-direction:column;gap:6px">
+      <span style="font-size:13px;font-weight:600;color:#5F5F5A">Nom du client</span>
+      <input type="text" value="{{ name }}" onInput="{{ onName }}" placeholder="Prénom et nom" style="height:54px;border-radius:16px;border:1.5px solid rgba(27,67,50,.18);background:#fff;padding:0 16px;font-size:16px;outline:none;box-sizing:border-box">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:6px">
+      <span style="font-size:13px;font-weight:600;color:#5F5F5A">Numéro de téléphone</span>
+      <span style="display:flex;align-items:center;height:54px;border-radius:16px;border:1.5px solid rgba(27,67,50,.18);background:#fff;padding:0 16px;box-sizing:border-box;gap:8px">
+        <span style="font-size:16px;font-weight:600;color:#5F5F5A">+221</span>
+        <input type="tel" inputmode="numeric" value="{{ tel }}" onInput="{{ onTel }}" placeholder="77 000 00 00" style="flex-grow:1;min-width:0;height:100%;border:0;outline:none;background:transparent;font-size:16px">
+      </span>
+    </label>
+    <label style="display:flex;flex-direction:column;gap:6px">
+      <span style="font-size:13px;font-weight:600;color:#5F5F5A">Il te doit déjà (cahier papier)</span>
+      <span style="display:flex;align-items:center;height:54px;border-radius:16px;border:1.5px solid rgba(27,67,50,.18);background:#fff;padding:0 16px;box-sizing:border-box;gap:8px">
+        <input type="text" inputmode="numeric" value="{{ old }}" onInput="{{ onOld }}" placeholder="0" style="flex-grow:1;min-width:0;height:100%;border:0;outline:none;background:transparent;font-size:16px">
+        <span style="font-size:12px;font-weight:700;letter-spacing:.08em;color:#8A5A00">FCFA</span>
+      </span>
+    </label>
+
+    <div style="border-radius:18px;background:#F2F2EF;padding:4px 14px">
+      <sc-for list="{{ opts }}" as="o" hint-placeholder-count="2">
+        <button type="button" role="switch" aria-checked="{{ o.on }}" onClick="{{ o.flip }}" style="width:100%;min-height:56px;display:flex;align-items:center;gap:12px;text-align:left;border-top:{{ o.bd }}">
+          <span style="flex-grow:1"><span style="display:block;font-size:14.5px;font-weight:600">{{ o.label }}</span><span style="display:block;font-size:12.5px;color:#5F5F5A;margin-top:1px">{{ o.hint }}</span></span>
+          <span aria-hidden="true" style="width:46px;height:28px;border-radius:100px;background:{{ o.track }};position:relative;flex:none"><span style="position:absolute;top:3px;left:{{ o.knob }}px;width:22px;height:22px;border-radius:100px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)"></span></span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="border-radius:18px;border:1.5px dashed rgba(27,67,50,.25);padding:14px;display:flex;flex-direction:column;gap:6px">
+      <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5F5F5A">SMS envoyé au client</div>
+      <div style="font-size:14px;line-height:1.45">« Boutique Ndiaye a ouvert un cahier Boutik à ton nom. Tu peux suivre tes bons sur l'app Boutik, ou demander ton récapitulatif à la boutique. »</div>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:20px;right:20px;bottom:24px">
+    <button type="button" onClick="{{ create }}" aria-disabled="{{ ko }}" style="width:100%;height:60px;border-radius:18px;background:{{ btnBg }};color:{{ btnFg }};font-size:16px;font-weight:800">Créer le cahier</button>
+  </div>
+
+  <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;background:#0F2A20;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 28px;text-align:center">
+      <span style="width:84px;height:84px;border-radius:100px;background:#52B788;color:#0F2A20;display:flex;align-items:center;justify-content:center"><svg width="42" height="42" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:2.6"><path d="M5 12.5 9.5 17 19 7.5"></path></svg></span>
+      <div style="font-size:26px;font-weight:800;letter-spacing:-.02em">Cahier ouvert</div>
+      <div style="font-size:15px;line-height:1.45;color:rgba(255,255,255,.82)">{{ doneTxt }}</div>
+      <div style="display:flex;flex-direction:column;gap:10px;width:100%;margin-top:18px">
+        <a href="B-Noter-Montant.dc.html" style="height:58px;border-radius:18px;background:#F4A100;color:#0F2A20;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800">Noter un bon maintenant</a>
+        <a href="B-Clients.dc.html" style="height:52px;border-radius:18px;border:1.5px solid rgba(255,255,255,.34);box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700">Voir mes clients</a>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { name: "Binta Touré", tel: "76 554 21 09", old: "2500", cap: false, due: false, done: false }; }
+  renderVals() {
+    const s = this.state;
+    const digits = s.tel.replace(/\D/g, "");
+    const ok = s.name.trim().length > 1 && digits.length === 9;
+    const fmt = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202F");
+    const sw = (key, label, hint, first) => ({ label: label, hint: hint, on: s[key], flip: () => this.setState({ [key]: !s[key] }), track: s[key] ? "#1B4332" : "#C9C9C2", knob: s[key] ? 21 : 3, bd: first ? "0" : "1px solid rgba(27,67,50,.09)" });
+    const old = parseInt(s.old.replace(/\D/g, "") || "0", 10);
+    return {
+      name: s.name, tel: s.tel, old: s.old,
+      onName: (e) => this.setState({ name: e.target.value }),
+      onTel: (e) => this.setState({ tel: e.target.value }),
+      onOld: (e) => this.setState({ old: e.target.value }),
+      opts: [sw("cap", "Plafond", "Facultatif · une alerte quand il est atteint", true), sw("due", "Échéance", "Facultatif · une alerte à la date choisie", false)],
+      ko: !ok, btnBg: ok ? "#1B4332" : "#E4E4DE", btnFg: ok ? "#fff" : "#8A8A84",
+      create: () => { if (ok) this.setState({ done: true }); },
+      done: s.done,
+      doneTxt: s.name + " a reçu un SMS. " + (old ? "Dette reprise du cahier papier : " + fmt(old) + " FCFA." : "Aucune dette reprise.")
+    };
+  }
+}
+</script>
+</body>
+</html>

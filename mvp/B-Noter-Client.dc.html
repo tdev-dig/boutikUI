@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Noter un bon · client</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;overflow:hidden}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+input{font:inherit;color:inherit}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bk-scroll{scrollbar-width:none;-ms-overflow-style:none}.bk-scroll::-webkit-scrollbar{display:none;width:0;height:0}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:#0F2A20;font-family:Inter,system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column">
+  <div style="padding:40px 20px 0;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:center;justify-content:space-between;height:44px">
+      <a href="Main.dc.html" aria-label="Fermer" style="width:44px;height:44px;border-radius:100px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+      </a>
+      <div style="padding:7px 14px;border-radius:100px;background:rgba(255,255,255,.1);font-size:13px;font-weight:600">Étape 1 sur 2</div>
+      <div aria-hidden="true" style="width:44px"></div>
+    </div>
+    <div>
+      <h1 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em">Pour qui ?</h1>
+      <div style="margin-top:4px;font-size:14px;color:rgba(255,255,255,.75)">Touche le client. Les plus récents sont en premier.</div>
+    </div>
+    <label style="height:52px;border-radius:16px;background:rgba(255,255,255,.08);display:flex;align-items:center;gap:10px;padding:0 16px">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:rgba(255,255,255,.7)"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM20 20l-4-4"></path></svg>
+      <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Chercher un client</span>
+      <input type="search" value="{{ q }}" onInput="{{ onQ }}" placeholder="Nom ou numéro" style="flex-grow:1;min-width:0;height:100%;border:0;outline:none;background:transparent;font-size:16px;color:#fff">
+    </label>
+  </div>
+
+  <div class="bk-scroll" style="flex-grow:1;overflow-y:auto;overflow-x:hidden;padding:18px 20px 120px">
+    <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:10px">
+      <sc-for list="{{ list }}" as="c" hint-placeholder-count="12">
+        <a href="B-Noter-Montant.dc.html" aria-label="{{ c.name }}, doit {{ c.due }} FCFA" style="height:118px;border-radius:20px;background:rgba(255,255,255,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:0 6px;box-sizing:border-box">
+          <span style="width:52px;height:52px;border-radius:100px;background:{{ c.bg }};color:#0F2A20;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800">{{ c.ini }}</span>
+          <span style="font-size:13.5px;font-weight:600;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.first }}</span>
+          <span style="font-size:12px;color:rgba(255,255,255,.65)">{{ c.due }} F</span>
+        </a>
+      </sc-for>
+    </div>
+    <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:28px 8px;text-align:center;font-size:14px;color:rgba(255,255,255,.75)">Aucun client à ce nom.</div>
+    </sc-if>
+  </div>
+
+  <div style="position:absolute;left:20px;right:20px;bottom:24px">
+    <a href="B-Nouveau-client.dc.html" style="height:58px;border-radius:18px;border:1.5px solid rgba(255,255,255,.34);box-sizing:border-box;background:#0F2A20;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15.5px;font-weight:700">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouveau client
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { q: "" }; }
+  renderVals() {
+    const a = "#B7E4C7", b = "#F4C766", c = "#E9E9E2";
+    const all = [
+      ["AD", "Aïssatou", "Aïssatou Diop", "12 500", a], ["MK", "Malick", "Malick Kane", "8 000", b],
+      ["NB", "Ndèye", "Ndèye Bâ", "3 300", c], ["FS", "Fatou", "Fatou Sow", "6 750", a],
+      ["MF", "Moussa", "Moussa Fall", "21 000", b], ["AN", "Awa", "Awa Ndiaye", "4 500", c],
+      ["ID", "Ibou", "Ibou Diallo", "9 200", a], ["KS", "Khady", "Khady Sarr", "1 500", b],
+      ["OS", "Omar", "Omar Seck", "15 000", c], ["MD", "Mame Diarra", "Mame Diarra Faye", "2 000", a],
+      ["CG", "Cheikh", "Cheikh Gueye", "7 300", b], ["BT", "Binta", "Binta Touré", "0", c]
+    ].map((r) => ({ ini: r[0], first: r[1], name: r[2], due: r[3], bg: r[4] }));
+    const q = this.state.q.trim().toLowerCase();
+    const list = q ? all.filter((x) => x.name.toLowerCase().indexOf(q) >= 0) : all;
+    return { q: this.state.q, onQ: (e) => this.setState({ q: e.target.value }), list: list, empty: list.length === 0 };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Boutiquier · Corriger un bon</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;overflow:hidden}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:#0F2A20;font-family:Inter,system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;padding:40px 20px 24px;display:flex;flex-direction:column;justify-content:space-between">
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;justify-content:space-between;height:44px">
+      <a href="B-Detail-bon.dc.html" aria-label="Annuler" style="width:44px;height:44px;border-radius:100px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+      </a>
+      <div style="font-size:16px;font-weight:700">Corriger le bon n° 0212</div>
+      <div aria-hidden="true" style="width:44px"></div>
+    </div>
+    <div style="padding:12px 14px;border-radius:16px;background:rgba(229,72,77,.16);display:flex;gap:10px">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:#FFB4B8;margin-top:1px"><path d="M12 4 2.8 19.5h18.4L12 4ZM12 10v4.5M12 17.2v.2"></path></svg>
+      <span style="font-size:13.5px;line-height:1.4;color:#FFD9DB">Malick conteste : « J'ai pris 3&#8239;000, pas 5&#8239;000 ».</span>
+    </div>
+    <div style="display:flex;justify-content:center;gap:8px;font-size:14px;color:rgba(255,255,255,.75)">Montant noté : <span style="text-decoration:line-through">5&#8239;000 FCFA</span></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+      <div style="font-size:13.5px;color:rgba(255,255,255,.78)">Nouveau montant</div>
+      <div style="display:flex;align-items:flex-start;gap:8px">
+        <div style="font-size:64px;font-weight:700;letter-spacing:-.045em;line-height:1;color:{{ amtColor }}">{{ amtTxt }}</div>
+        <div style="font-size:13px;font-weight:700;letter-spacing:.08em;color:#F4A100;padding-top:8px">FCFA</div>
+      </div>
+      <div style="font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.7);text-align:center;max-width:300px">L'ancien montant et la date de correction restent visibles pour toi et pour Malick.</div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px">
+      <sc-for list="{{ keys }}" as="k" hint-placeholder-count="12">
+        <button type="button" aria-label="{{ k.aria }}" onClick="{{ k.tap }}" style="height:60px;border-radius:18px;background:rgba(255,255,255,.07);font-size:26px;font-weight:600;display:flex;align-items:center;justify-content:center">
+          <sc-if value="{{ k.txt }}" hint-placeholder-val="{{ true }}">{{ k.label }}</sc-if>
+          <sc-if value="{{ k.del }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9L3 12l6-6.5ZM12 9.5l5 5M17 9.5l-5 5"></path></svg></sc-if>
+        </button>
+      </sc-for>
+    </div>
+    <sc-if value="{{ ok }}" hint-placeholder-val="{{ true }}">
+      <a href="B-Detail-bon.dc.html" style="height:62px;border-radius:20px;background:#F4A100;color:#0F2A20;display:flex;align-items:center;justify-content:center;font-size:16.5px;font-weight:800">{{ saveTxt }}</a>
+    </sc-if>
+    <sc-if value="{{ ko }}" hint-placeholder-val="{{ false }}">
+      <div aria-disabled="true" style="height:62px;border-radius:20px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:rgba(255,255,255,.6)">{{ koTxt }}</div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { amt: "3000" }; }
+  renderVals() {
+    const s = this.state, OLD = 5000, MIN = 150;
+    const fmt = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202F");
+    const n = parseInt(s.amt || "0", 10);
+    const set = (raw) => { const v = parseInt(raw || "0", 10); if (v > 999999) return; this.setState({ amt: v ? String(v) : "" }); };
+    const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "00", "0"].map((d) => ({ label: d, aria: d, txt: true, del: false, tap: () => set(s.amt + d) }));
+    keys.push({ label: "", aria: "Effacer", txt: false, del: true, tap: () => set(s.amt.slice(0, -1)) });
+    const ok = n >= MIN && n !== OLD;
+    return {
+      amtTxt: n ? fmt(n) : "0", amtColor: n ? "#fff" : "rgba(255,255,255,.4)", keys: keys,
+      ok: ok, ko: !ok, saveTxt: "Enregistrer : " + (n ? fmt(n) : "0") + " FCFA", koTxt: n === OLD ? "C'est le même montant" : "Au moins 150 FCFA"
+    };
+  }
+}
+</script>
+</body>
+</html>

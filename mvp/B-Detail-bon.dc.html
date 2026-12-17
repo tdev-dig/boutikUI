@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Boutiquier · Détail d'un bon</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;overflow:hidden}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:#0F2A20;font-family:Inter,system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;padding:40px 20px 24px;display:flex;flex-direction:column;gap:16px">
+  <div style="display:flex;align-items:center;justify-content:space-between;height:44px">
+    <a href="B-Cahier.dc.html" aria-label="Retour au cahier" style="width:44px;height:44px;border-radius:100px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="font-size:16px;font-weight:700">Bon n° 0212</div>
+    <div aria-hidden="true" style="width:44px"></div>
+  </div>
+
+  <div style="background:#FAFAF7;color:#1A1A1A;border-radius:6px 6px 16px 16px;box-shadow:0 22px 44px rgba(0,0,0,.35);padding:22px 20px 18px;display:flex;flex-direction:column;position:relative">
+    <div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:10px;background-image:radial-gradient(circle at 10px 0,#0F2A20 5.5px,transparent 6px);background-size:20px 10px"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-top:4px">
+      <span style="font-size:16px;font-weight:700;color:#1B4332">Malick Kane</span>
+      <span style="font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:100px;background:{{ stBg }};color:{{ stFg }}">{{ stTxt }}</span>
+    </div>
+    <div style="margin-top:14px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px">
+      <div>
+        <div style="font-size:12.5px;color:#5F5F5A">Montant du bon</div>
+        <div style="display:flex;align-items:flex-start;gap:6px;margin-top:4px"><span style="font-size:42px;font-weight:800;letter-spacing:-.04em;line-height:1">{{ amt }}</span><span style="font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#8A5A00;padding-top:4px">FCFA</span></div>
+      </div>
+      <sc-if value="{{ fixed }}" hint-placeholder-val="{{ true }}">
+        <div style="text-align:right;padding-bottom:4px">
+          <div style="font-size:12px;color:#5F5F5A">Ancien montant</div>
+          <div style="font-size:17px;font-weight:700;color:#5F5F5A;text-decoration:line-through">5&#8239;000</div>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="margin-top:14px;display:flex;flex-direction:column">
+      <div style="min-height:36px;border-top:1px solid rgba(27,67,50,.12);display:flex;justify-content:space-between;align-items:center"><span style="font-size:12.5px;color:#5F5F5A">Noté le</span><span style="font-size:14px;font-weight:600">mer. 17 déc. 2026 · 08:47</span></div>
+      <div style="min-height:36px;border-top:1px solid rgba(27,67,50,.12);display:flex;justify-content:space-between;align-items:center"><span style="font-size:12.5px;color:#5F5F5A">Noté par</span><span style="font-size:14px;font-weight:600">Boutique Ndiaye</span></div>
+      <sc-if value="{{ fixed }}" hint-placeholder-val="{{ true }}">
+        <div style="min-height:36px;border-top:1px solid rgba(27,67,50,.12);display:flex;justify-content:space-between;align-items:center"><span style="font-size:12.5px;color:#5F5F5A">Modifié le</span><span style="font-size:14px;font-weight:600">mer. 17 déc. 2026 · 10:15</span></div>
+      </sc-if>
+      <div style="min-height:36px;border-top:1px solid rgba(27,67,50,.12);display:flex;justify-content:space-between;align-items:center"><span style="font-size:12.5px;color:#5F5F5A">Total dû du cahier</span><span style="font-size:14px;font-weight:700">{{ total }} FCFA</span></div>
+    </div>
+
+    <div style="margin-top:12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5F5F5A">Historique du bon</div>
+    <sc-for list="{{ steps }}" as="h" hint-placeholder-count="3">
+      <div style="display:flex;gap:10px;padding-top:10px">
+        <span aria-hidden="true" style="width:10px;height:10px;border-radius:100px;background:{{ h.dot }};margin-top:4px;flex:none"></span>
+        <span style="display:flex;flex-direction:column;gap:1px"><span style="font-size:13.5px;font-weight:600;line-height:1.35">{{ h.title }}</span><span style="font-size:12px;color:#5F5F5A">{{ h.when }}</span></span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px">
+    <a href="B-Corriger.dc.html" style="height:58px;border-radius:18px;background:#F4A100;color:#0F2A20;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:800">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"></path></svg>{{ cta }}
+    </a>
+    <div style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;color:rgba(255,255,255,.7)">
+      <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13z"></path></svg>Un bon ne peut pas être supprimé
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"etat":{"editor":"enum","options":["corrigé","contesté"],"default":"corrigé"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const fixed = (this.props.etat ?? "corrigé") === "corrigé";
+    const s1 = { title: "Noté : 5 000 FCFA", when: "17 déc. · 08:47 · Boutique Ndiaye", dot: "#1B4332" };
+    const s2 = { title: "Contesté : « J'ai pris 3 000, pas 5 000 »", when: "17 déc. · 10:02 · Malick, depuis son app", dot: "#C1121F" };
+    const s3 = { title: "Corrigé : 5 000 → 3 000 FCFA", when: "17 déc. · 10:15 · Boutique Ndiaye", dot: "#F4A100" };
+    return {
+      fixed: fixed,
+      amt: fixed ? "3\u202F000" : "5\u202F000",
+      total: fixed ? "6\u202F000" : "8\u202F000",
+      stTxt: fixed ? "Modifié" : "Contesté",
+      stBg: fixed ? "#FCEFD3" : "#FDE3E4", stFg: fixed ? "#7A4F00" : "#A50F1A",
+      steps: fixed ? [s1, s2, s3] : [s1, s2],
+      cta: fixed ? "Corriger à nouveau" : "Corriger le montant"
+    };
+  }
+}
+</script>
+</body>
+</html>
